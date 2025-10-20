@@ -84,12 +84,8 @@ def _join(right: Observable,
                 group.add(md)
 
                 def expire():
-                    if current_id in right_map:
-                        del right_map[current_id]
-                    if not len(right_map) and right_done:
-                        observer.on_completed()
-
-                    return group.remove(md)
+                    """TODO: Implement this function"""
+                    pass
 
                 try:
                     duration = right_duration_mapper(value)

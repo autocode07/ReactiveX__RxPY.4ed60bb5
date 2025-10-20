@@ -85,14 +85,7 @@ class Observable(typing.Observable):
             the observable sequence.
         """
         if observer:
-            if isinstance(observer, typing.Observer) \
-                    or hasattr(observer, 'on_next') \
-                    and callable(getattr(observer, 'on_next')):
-                on_next = cast(typing.Observer, observer).on_next
-                on_error = cast(typing.Observer, observer).on_error
-                on_completed = cast(typing.Observer, observer).on_completed
-            else:
-                on_next = observer
+            pass
         return self.subscribe_(on_next, on_error, on_completed, scheduler)
 
     def subscribe_(self,

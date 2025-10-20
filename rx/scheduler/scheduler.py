@@ -107,7 +107,7 @@ class Scheduler(typing.Scheduler):
         return Disposable()
 
     @classmethod
-    def to_seconds(cls, value: typing.AbsoluteOrRelativeTime) -> float:
+    def to_seconds(cls, value: typing.AbsoluteOrRelativeTime) ->float:
         """Converts time value to seconds. This method handles both absolute
         (datetime) and relative (timedelta) values. If the argument is already
         a float, it is simply returned unchanged.
@@ -118,14 +118,8 @@ class Scheduler(typing.Scheduler):
         Returns:
             The value converted to seconds.
         """
-
-        if isinstance(value, datetime):
-            value = value - UTC_ZERO
-
-        if isinstance(value, timedelta):
-            value = value.total_seconds()
-
-        return value
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def to_datetime(cls, value: typing.AbsoluteOrRelativeTime) -> datetime:
